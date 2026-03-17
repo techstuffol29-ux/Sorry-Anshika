@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>An Apology For You ❤️</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-pink: #ffb6c1;
+            --cream: #fff4e6;
+            --text-dark: #4a4a4a;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --shadow: rgba(255, 182, 193, 0.4);
+        }
+
+        /* Base Resets */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffc3db, #fff4e6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        /* Heart Rain Canvas */
+        #heart-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: 0 10px 40px var(--shadow);
+            width: 90%;
+            max-width: 450px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Step Transitions */
+        .step {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            opacity: 0;
+        }
+
+        .step.active {
+            display: flex;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Typography */
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #d15c7a;
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 5px;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #5a5a5a;
+        }
+
+        /* GIFs */
+        img.gif {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 20px;
+            pointer-events: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Buttons */
+        .btn {
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid #fff;
+            color: #d15c7a;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+            width: 100%;
+            max-width: 250px;
+            margin-top: 10px;
+        }
+
+        .btn:hover, .btn:active {
+            background: #d15c7a;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(209, 92, 122, 0.5);
+        }
+
+        .btn:disabled {
+            background: rgba(255, 255, 255, 0.3);
+            color: #aaa;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Interactive Checklist (Step 3) */
+        .checklist {
+            text-align: left;
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        .check-item {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 12px 20px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .check-item.checked {
+            background: rgba(184, 233, 148, 0.4);
+            text-decoration: line-through;
+            color: #666;
+        }
+
+        .check-box {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #d15c7a;
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: transparent;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .check-item.checked .check-box {
+            background: #d15c7a;
+            color: white;
+        }
+
+        /* Step 5 - Button Group */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            justify-content: center;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .btn-yes {
+            background: #ff7695;
+            color: white;
+            border: none;
+            width: 140px;
+            z-index: 5;
+        }
+
+        .btn-no {
+            width: 140px;
+            background: #fff;
+            position: absolute; /* Allows it to run away */
+            z-index: 10;
+        }
+
+        /* Heart Falling Animation */
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg) scale(1.5); opacity: 0; }
+        }
+
+        /* Watermark */
+        .watermark {
+            position: fixed;
+            bottom: 15px;
+            right: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.85rem;
+            font-weight: 500;
+            z-index: 1000;
+            pointer-events: none;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 400px) {
+            h1 { font-size: 2.2rem; }
+            .glass-card { padding: 30px 20px; }
+            .btn { font-size: 1rem; padding: 12px 20px; }
+            img.gif { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Audio -->
+    <audio id="bg-music" src="https://files.catbox.moe/ytzef7.mp3" loop preload="auto"></audio>
+
+    <!-- Heart Animation Container -->
+    <div id="heart-container"></div>
+
+    <div class="glass-card">
+        
+        <!-- Step 1: Welcome -->
+        <div class="step active" id="step-1">
+            <img src="https://i.postimg.cc/PrJb8MMd/ae758f96a0b42c99efd6ce2ef8a744ad.gif" class="gif" alt="Waving Cat">
+            <h1>Hey There...</h1>
+            <p>I needed to make something special for you because I have something very important to say.</p>
+            <button class="btn" onclick="nextStep(2)">What is it?</button>
+        </div>
+
+        <!-- Step 2: Apology -->
+        <div class="step" id="step-2">
+            <img src="https://i.postimg.cc/ncrKQ11f/428006bf82fb0780b41cceeb3b7b7c9d.gif" class="gif" alt="Crying Cat">
+            <h1>I'm So Sorry</h1>
+            <p>I know I messed up, and I feel absolutely terrible about it. You mean the world to me, and seeing you upset breaks my heart.</p>
+            <button class="btn" onclick="nextStep(3)">I'm listening...</button>
+        </div>
+
+        <!-- Step 3: Interactive List -->
+        <div class="step" id="step-3">
+            <img src="https://i.postimg.cc/9F0PqBBz/9289338e75595b1bb81e39cb6ea9e181.gif" class="gif" alt="Typing Cat">
+            <h2>My Promises</h2>
+            <p>I don't just want to say sorry, I want to do better. Tap everything to hold me accountable:</p>
+            
+            <div class="checklist">
+                <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box">✓</div>
+                    <span>Listen more carefully</span>
+                </div>
+                <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box">✓</div>
+                    <span>No more silly overreactions</span>
+                </div>
+                <div class="check-item" onclick="toggleCheck(this)">
+                    <div class="check-box">✓</div>
+                    <span>Give you lots of extra hugs</span>
+                </div>
+            </div>
+
+            <button class="btn" id="btn-promise" disabled onclick="nextStep(4)">Check all to continue</button>
+        </div>
+
+        <!-- Step 4: The Question -->
+        <div class="step" id="step-4">
+            <img src="https://i.postimg.cc/5Ny5Fmm4/c40e3b10f25901ef1522ffe3faeb1850.gif" class="gif" alt="Begging Cat">
+            <h1>Will You Forgive Me?</h1>
+            <p>I promise to be good! Pretty please with a cherry on top? 🥺</p>
+            <button class="btn" onclick="nextStep(5)">Let me think...</button>
+        </div>
+
+        <!-- Step 5: Runaway No Button -->
+        <div class="step" id="step-5">
+            <img src="https://i.postimg.cc/Hsn07ttL/47014827dc59fedb87ddddc8266d52f0.gif" class="gif" alt="Waiting Cat">
+            <h2>So... are we good?</h2>
+            <p>Choose wisely! (Though maybe you don't actually have a choice 😉)</p>
+            
+            <div class="btn-group">
+                <!-- Magic Forgiveness Button -->
+                <button class="btn btn-yes" onclick="nextStep(6)">YES!</button>
+                <!-- Runaway Button -->
+                <button class="btn btn-no" id="btn-no">NO.</button>
+            </div>
+        </div>
+
+        <!-- Step 6: Success / Magic Heart Rain -->
+        <div class="step" id="step-6">
+            <img src="https://i.postimg.cc/fTy70vvV/5ed6b6236d32649af48570b71ee99e69.gif" class="gif" alt="Happy Hugging Cat">
+            <h1>YAY! Thank You!</h1>
+            <p>You're the absolute best! I promise you won't regret this. I love you! 💕</p>
+        </div>
+
+    </div>
+
+    <!-- Watermark text -->
+    <div class="watermark">Made by Parth</div>
+
+    <script>
+        // --- Navigation & Audio Logic ---
+        function nextStep(stepNumber) {
+            
+            // Play audio smoothly upon first user interaction to bypass browser restrictions
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic.paused) {
+                bgMusic.play().catch(err => console.log("Audio play allowed after user click.", err));
+            }
+
+            // Hide all steps
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            // Show the target step
+            document.getElementById(`step-${stepNumber}`).classList.add('active');
+
+            // If entering step 6, trigger the magic heart rain!
+            if (stepNumber === 6) {
+                triggerHeartRain();
+            }
+        }
+
+        // --- Step 3: Checklist Logic ---
+        let checkedCount = 0;
+        function toggleCheck(element) {
+            if (!element.classList.contains('checked')) {
+                element.classList.add('checked');
+                checkedCount++;
+            } else {
+                element.classList.remove('checked');
+                checkedCount--;
+            }
+
+            // Enable button only if all 3 are checked
+            const promiseBtn = document.getElementById('btn-promise');
+            if (checkedCount === 3) {
+                promiseBtn.disabled = false;
+                promiseBtn.innerText = "I promise. Next →";
+                promiseBtn.style.background = "#d15c7a";
+                promiseBtn.style.color = "#fff";
+            } else {
+                promiseBtn.disabled = true;
+                promiseBtn.innerText = "Check all to continue";
+                promiseBtn.style.background = "rgba(255, 255, 255, 0.3)";
+                promiseBtn.style.color = "#aaa";
+            }
+        }
+
+        // --- Step 5: Runaway "No" Button Logic ---
+        const btnNo = document.getElementById('btn-no');
+
+        function moveButton() {
+            // Get viewport boundaries and button dimensions
+            const maxX = window.innerWidth - btnNo.clientWidth - 20;
+            const maxY = window.innerHeight - btnNo.clientHeight - 20;
+
+            // Generate random coordinates
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            // Change position to fixed so it can fly anywhere on the screen
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+        }
+
+        // Triggers for Desktop and Mobile
+        btnNo.addEventListener('mouseover', moveButton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevents it from actually being clicked on mobile tap
+            moveButton();
+        });
+
+
+        // --- Step 6: Magic Heart Rain Logic ---
+        function triggerHeartRain() {
+            const container = document.getElementById('heart-container');
+            const hearts =['❤️', '💖', '💕', '🌸', '✨'];
+
+            // Create a burst of hearts rapidly
+            let heartInterval = setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Randomize heart properties
+                const randomHeart = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.innerText = randomHeart;
+                
+                // Random position and animation duration
+                const leftPos = Math.random() * 100; // 0 to 100 vw
+                const fallDuration = Math.random() * 2 + 2; // 2 to 4 seconds
+                const size = Math.random() * 1.5 + 0.5; // Scale
+
+                heart.style.left = `${leftPos}vw`;
+                heart.style.animationDuration = `${fallDuration}s`;
+                heart.style.transform = `scale(${size})`;
+                
+                container.appendChild(heart);
+
+                // Clean up heart after it falls out of screen
+                setTimeout(() => {
+                    heart.remove();
+                }, fallDuration * 1000);
+
+            }, 100);
+
+            // Stop spawning hearts after 8 seconds (optional)
+            setTimeout(() => {
+                clearInterval(heartInterval);
+            }, 8000);
+        }
+    </script>
+</body>
+</html>
